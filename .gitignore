@@ -1,0 +1,26 @@
+# Compiled
+/dist
+*.tsbuildinfo
+
+# Dependencies
+/node_modules
+
+# Env Files
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+
+# IDE
+/.idea
+/.vscode
+
+# Coverage
+/coverage

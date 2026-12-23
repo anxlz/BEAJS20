@@ -1,0 +1,3875 @@
+{
+  "info": {
+    "title": "Assignment20 - E-Commerce API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "Root"
+    },
+    {
+      "name": "Authentication"
+    },
+    {
+      "name": "User"
+    },
+    {
+      "name": "Products"
+    },
+    {
+      "name": "Validation"
+    },
+    {
+      "name": "Pipes"
+    },
+    {
+      "name": "Demo"
+    },
+    {
+      "name": "Delete Product"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Root"
+        ],
+        "summary": "1.1 Hello",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "get",
+        "x-fern-sdk-group-name": [
+          "Root"
+        ],
+        "x-fern-sdk-method-name": "1.1 Hello"
+      }
+    },
+    "/user": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.22 Profile (after logout)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUser",
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.22 Profile (after logout)"
+      },
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.5 Update Profile",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "phone",
+                  "gender",
+                  "DOB"
+                ],
+                "properties": {
+                  "DOB": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "gender": {
+                    "type": "integer"
+                  },
+                  "username": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "DOB": "2000-05-20",
+                "phone": "+201112345678",
+                "gender": 1,
+                "username": "Sara Ali"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.5 Update Profile"
+      }
+    },
+    "/#get2": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.23 Open Signed Link",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "get2",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.23 Open Signed Link"
+      }
+    },
+    "/user/": {
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.44 Delete Account (active user)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteUser",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.44 Delete Account (active user)"
+      }
+    },
+    "/products": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "4.3 Get All Products",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getProducts",
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "4.3 Get All Products"
+      },
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "4.1 Create Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postProducts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "price",
+                  "stock",
+                  "description"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "number"
+                  },
+                  "stock": {
+                    "type": "integer"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "name": "Phone",
+                "price": 199.5,
+                "stock": 4,
+                "description": "Android phone"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "4.1 Create Product"
+      }
+    },
+    "/demo/slow": {
+      "get": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "7.3 Slow Response",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/slow'",
+        "operationId": "getDemoSlow",
+        "x-fern-sdk-group-name": [
+          "Demo"
+        ],
+        "x-fern-sdk-method-name": "7.3 Slow Response"
+      }
+    },
+    "/products/": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "4.5 Get One Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getProducts3",
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "4.5 Get One Product"
+      },
+      "patch": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "4.6 Update Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchProducts",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "price",
+                  "stock"
+                ],
+                "properties": {
+                  "price": {
+                    "type": "integer"
+                  },
+                  "stock": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "price": 150,
+                "stock": 10
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "4.6 Update Product"
+      },
+      "delete": {
+        "tags": [
+          "Delete Product"
+        ],
+        "summary": "8.1 Delete Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location --request DELETE '{{baseUrl}}/products/{{productId}}'",
+        "operationId": "deleteProducts",
+        "x-fern-sdk-group-name": [
+          "Delete Product"
+        ],
+        "x-fern-sdk-method-name": "8.1 Delete Product"
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.6 Login (not confirmed)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.6 Login (not confirmed)"
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.20 Logout (bad flag)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogout",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "flag"
+                ],
+                "properties": {
+                  "flag": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "flag": "x"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.20 Logout (bad flag)"
+      }
+    },
+    "/auth/signup": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.1 Signup",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "phone": "+201012345678",
+                "password": "Test@12345",
+                "username": "Ahmed Ali",
+                "confirmPassword": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.1 Signup"
+      }
+    },
+    "/demo/echo/5": {
+      "post": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "7.1 Echo",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "type": "string"
+            },
+            "example": "en"
+          }
+        ],
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/echo/5?lang=en' --header 'Content-Type: application/json' --data '{ \"a\": 1 }'",
+        "operationId": "postDemoEcho5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "a"
+                ],
+                "properties": {
+                  "a": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "a": 1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Demo"
+        ],
+        "x-fern-sdk-method-name": "7.1 Echo"
+      }
+    },
+    "/user/freeze": {
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.35 Freeze Account",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteUserFreeze",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.35 Freeze Account"
+      }
+    },
+    "/demo/express": {
+      "get": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "7.2 Express Req Res",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/express'",
+        "operationId": "getDemoExpress",
+        "x-fern-sdk-group-name": [
+          "Demo"
+        ],
+        "x-fern-sdk-method-name": "7.2 Express Req Res"
+      }
+    },
+    "/products/abc": {
+      "get": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "5.5 Id Is Not A Number",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/products/abc'",
+        "operationId": "getProductsAbc",
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "5.5 Id Is Not A Number"
+      }
+    },
+    "/user#getUser2": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.25 Profile (after logout all)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUser2",
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.25 Profile (after logout all)"
+      }
+    },
+    "/user#getUser3": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.1 Get Profile",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUser3",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.1 Get Profile"
+      }
+    },
+    "/user#getUser4": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.3 Get Profile (bad token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUser4",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.3 Get Profile (bad token)"
+      }
+    },
+    "/user#getUser5": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.4 Get Profile (refresh token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUser5",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.4 Get Profile (refresh token)"
+      }
+    },
+    "/user#getUser6": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.12 Get Profile (old token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUser6",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.12 Get Profile (old token)"
+      }
+    },
+    "/user#getUser7": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.14 Get Profile (Arabic)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUser7",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.14 Get Profile (Arabic)"
+      }
+    },
+    "/user#getUser8": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.25 Get Profile (has image)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUser8",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.25 Get Profile (has image)"
+      }
+    },
+    "/user#getUser9": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.36 Get Profile (frozen)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUser9",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.36 Get Profile (frozen)"
+      }
+    },
+    "/user//restore": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.34 Restore (user is not admin)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUserRestore",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.34 Restore (user is not admin)"
+      }
+    },
+    "/user/password": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.9 Update Password (wrong old)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUserPassword",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "oldPassword",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "password": {
+                    "type": "string"
+                  },
+                  "oldPassword": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "password": "Changed@12345",
+                "oldPassword": "Wrong@12345",
+                "confirmPassword": "Changed@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.9 Update Password (wrong old)"
+      }
+    },
+    "/demo/mw/public": {
+      "get": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "7.4 Middleware Public",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/mw/public'",
+        "operationId": "getDemoMwPublic",
+        "x-fern-sdk-group-name": [
+          "Demo"
+        ],
+        "x-fern-sdk-method-name": "7.4 Middleware Public"
+      }
+    },
+    "/products/99999": {
+      "get": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "5.6 Product Not Found",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/products/99999'",
+        "operationId": "getProducts99999",
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "5.6 Product Not Found"
+      }
+    },
+    "/user#getUser10": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.2 Get Profile (no token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/user'",
+        "operationId": "getUser10",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.2 Get Profile (no token)"
+      }
+    },
+    "/user#getUser11": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.25 Get Profile (has image)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/user' --header 'Authorization: Bearer {{accessToken}}'",
+        "operationId": "getUser11",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.25 Get Profile (has image)"
+      }
+    },
+    "/user#getUser12": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.2 Get Profile (no token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUser12",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.2 Get Profile (no token)"
+      }
+    },
+    "/demo/mw/private": {
+      "get": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "7.5 Middleware Private (no token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/mw/private'",
+        "operationId": "getDemoMwPrivate",
+        "x-fern-sdk-group-name": [
+          "Demo"
+        ],
+        "x-fern-sdk-method-name": "7.5 Middleware Private (no token)"
+      }
+    },
+    "/demo/pipe/param": {
+      "post": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "6.1 Param Pipe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/pipe/param' --header 'Content-Type: application/json' --data '{ \"type\": \"email\", \"email\": \"a@b.com\" }'",
+        "operationId": "postDemoPipeParam",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "email"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                }
+              },
+              "example": {
+                "type": "email",
+                "email": "a@b.com"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "6.1 Param Pipe"
+      }
+    },
+    "/user#patchUser2": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.6 Update Profile (empty body)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUser2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.6 Update Profile (empty body)"
+      }
+    },
+    "/user#patchUser3": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.7 Update Profile (extra field)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUser3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "role"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "integer"
+                  },
+                  "username": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "role": 1,
+                "username": "Sara Ali"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.7 Update Profile (extra field)"
+      }
+    },
+    "/user#patchUser4": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.8 Update Profile (bad gender)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUser4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "gender"
+                ],
+                "properties": {
+                  "gender": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "gender": 5
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.8 Update Profile (bad gender)"
+      }
+    },
+    "/auth/login-gmail": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.36 Login Gmail",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Optional. Needs a real Google ID token in googleIdToken. Skip if you have no token.",
+        "operationId": "postAuthLogin-gmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "idToken"
+                ],
+                "properties": {
+                  "idToken": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "idToken": "{{googleIdToken}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.36 Login Gmail"
+      }
+    },
+    "/demo/pipe/global": {
+      "patch": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "6.6 Global Pipe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location --request PATCH '{{baseUrl}}/demo/pipe/global' --header 'Content-Type: application/json' --data '{ \"username\": \"Sara Ali\" }'",
+        "operationId": "patchDemoPipeGlobal",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "username": "Sara Ali"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "6.6 Global Pipe"
+      }
+    },
+    "/demo/pipe/method": {
+      "get": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "6.4 Method Pipe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "flag",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": "true"
+          }
+        ],
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/pipe/method?flag=true'",
+        "operationId": "getDemoPipeMethod",
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "6.4 Method Pipe"
+      }
+    },
+    "/user/abc/restore": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.42 Restore Account (bad id)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUserAbcRestore",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.42 Restore Account (bad id)"
+      }
+    },
+    "/auth/rotate-token": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.16 Rotate Token",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthRotate-token",
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.16 Rotate Token"
+      }
+    },
+    "/auth/signup-gmail": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.33 Signup Gmail (no token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup-gmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.33 Signup Gmail (no token)"
+      }
+    },
+    "/user/#deleteUser2": {
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.46 Delete Account",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteUser2",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.46 Delete Account"
+      }
+    },
+    "/user/#deleteUser3": {
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.47 Delete Account (again)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteUser3",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.47 Delete Account (again)"
+      }
+    },
+    "/auth/confirm-email": {
+      "patch": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.7 Confirm Email (wrong code)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchAuthConfirm-email",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "otp"
+                ],
+                "properties": {
+                  "otp": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "otp": "000000",
+                "email": "{{userEmail}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.7 Confirm Email (wrong code)"
+      }
+    },
+    "/user/profile-image": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.20 Get Profile Image (none yet)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUserProfile-image",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.20 Get Profile Image (none yet)"
+      },
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.15 Profile Image (no token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Select the photo file in the attachment field.",
+        "operationId": "patchUserProfile-image",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "attachment"
+                ],
+                "properties": {
+                  "attachment": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.15 Profile Image (no token)"
+      },
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.32 Delete Profile Image",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteUserProfile-image",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.32 Delete Profile Image"
+      }
+    },
+    "/auth/reset-password": {
+      "patch": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.29 Reset Password (wrong code)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchAuthReset-password",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "otp",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "otp": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "otp": "000000",
+                "email": "{{userEmail}}",
+                "password": "Reset@12345",
+                "confirmPassword": "Reset@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.29 Reset Password (wrong code)"
+      }
+    },
+    "/auth/forgot-password": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.28 Forgot Password (unknown email)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthForgot-password",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                }
+              },
+              "example": {
+                "email": "nobody@example.com"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.28 Forgot Password (unknown email)"
+      }
+    },
+    "/products#getProducts2": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "4.4 Search In Stock",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            },
+            "example": "pho"
+          },
+          {
+            "in": "query",
+            "name": "inStock",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": "true"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "1"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "5"
+          }
+        ],
+        "operationId": "getProducts2",
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "4.4 Search In Stock"
+      }
+    },
+    "/products#getProducts4": {
+      "get": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "5.7 Page Is Not A Number",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            },
+            "example": "abc"
+          }
+        ],
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/products?page=abc'",
+        "operationId": "getProducts4",
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "5.7 Page Is Not A Number"
+      }
+    },
+    "/products#getProducts5": {
+      "get": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "5.8 Bad Boolean",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "inStock",
+            "schema": {
+              "type": "string"
+            },
+            "example": "maybe"
+          }
+        ],
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/products?inStock=maybe'",
+        "operationId": "getProducts5",
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "5.8 Bad Boolean"
+      }
+    },
+    "/products#postProducts2": {
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "4.2 Create Product (no stock)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postProducts2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "price"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "name": "Laptop",
+                "price": 900
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Products"
+        ],
+        "x-fern-sdk-method-name": "4.2 Create Product (no stock)"
+      }
+    },
+    "/products#postProducts3": {
+      "post": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "5.1 Create (bad values)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/products' --header 'Content-Type: application/json' --data '{ \"name\": \"P\", \"price\": -1 }'",
+        "operationId": "postProducts3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "price"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "name": "P",
+                "price": -1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "5.1 Create (bad values)"
+      }
+    },
+    "/products#postProducts4": {
+      "post": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "5.2 Create (empty body)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/products' --header 'Content-Type: application/json' --data '{}'",
+        "operationId": "postProducts4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "5.2 Create (empty body)"
+      }
+    },
+    "/products#postProducts5": {
+      "post": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "5.3 Create (wrong type)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/products' --header 'Content-Type: application/json' --data '{ \"name\": \"Phone\", \"price\": \"free\" }'",
+        "operationId": "postProducts5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "price"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "price": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "name": "Phone",
+                "price": "free"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "5.3 Create (wrong type)"
+      }
+    },
+    "/products/#getProducts6": {
+      "get": {
+        "tags": [
+          "Delete Product"
+        ],
+        "summary": "8.2 Get Deleted Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/products/{{productId}}'",
+        "operationId": "getProducts6",
+        "x-fern-sdk-group-name": [
+          "Delete Product"
+        ],
+        "x-fern-sdk-method-name": "8.2 Get Deleted Product"
+      }
+    },
+    "/products/#patchProducts2": {
+      "patch": {
+        "tags": [
+          "Validation"
+        ],
+        "summary": "5.4 Update (empty body)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location --request PATCH '{{baseUrl}}/products/{{productId}}' --header 'Content-Type: application/json' --data '{}'",
+        "operationId": "patchProducts2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Validation"
+        ],
+        "x-fern-sdk-method-name": "5.4 Update (empty body)"
+      }
+    },
+    "/user/profile-cover-image": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.26 Get Cover Images (none yet)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUserProfile-cover-image",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.26 Get Cover Images (none yet)"
+      },
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.27 Update Cover Images",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Select two pictures in the two cover fields.",
+        "operationId": "patchUserProfile-cover-image",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "cover",
+                  "cover"
+                ],
+                "properties": {
+                  "cover": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.27 Update Cover Images"
+      }
+    },
+    "/auth/login#postAuthLogin2": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.12 Login",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "{{userPassword}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.12 Login"
+      }
+    },
+    "/auth/login#postAuthLogin3": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.13 Login (wrong password)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "Wrong@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.13 Login (wrong password)"
+      }
+    },
+    "/auth/login#postAuthLogin4": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.14 Login (unknown email)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "nobody@example.com",
+                "password": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.14 Login (unknown email)"
+      }
+    },
+    "/auth/login#postAuthLogin5": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.15 Login (missing password)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.15 Login (missing password)"
+      }
+    },
+    "/auth/login#postAuthLogin6": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.23 Login (again)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin6",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "{{userPassword}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.23 Login (again)"
+      }
+    },
+    "/auth/login#postAuthLogin7": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.26 Login (again)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin7",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "{{userPassword}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.26 Login (again)"
+      }
+    },
+    "/auth/login#postAuthLogin8": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.31 Login (old password)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin8",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.31 Login (old password)"
+      }
+    },
+    "/auth/login#postAuthLogin9": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.32 Login (again)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin9",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "{{userPassword}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.32 Login (again)"
+      }
+    },
+    "/auth/resend-confirm-email": {
+      "patch": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.9 Resend Confirm Email",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchAuthResend-confirm-email",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.9 Resend Confirm Email"
+      }
+    },
+    "/auth/login#postAuthLogin10": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.13 Login (again)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin10",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "{{userPassword}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.13 Login (again)"
+      }
+    },
+    "/auth/login#postAuthLogin11": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.37 Login (frozen)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin11",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "{{userPassword}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.37 Login (frozen)"
+      }
+    },
+    "/auth/login#postAuthLogin12": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.39 Admin Login",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin12",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{adminEmail}}",
+                "password": "{{adminPassword}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.39 Admin Login"
+      }
+    },
+    "/auth/login#postAuthLogin13": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.43 Login (after restore)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogin13",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "password": "{{userPassword}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.43 Login (after restore)"
+      }
+    },
+    "/auth/logout#postAuthLogout2": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.21 Logout (this device)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogout2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "flag"
+                ],
+                "properties": {
+                  "flag": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "flag": "ONLY"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.21 Logout (this device)"
+      }
+    },
+    "/auth/logout#postAuthLogout3": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.24 Logout (all devices)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthLogout3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "flag"
+                ],
+                "properties": {
+                  "flag": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "flag": "ALL"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.24 Logout (all devices)"
+      }
+    },
+    "/auth/signup#postAuthSignup2": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.2 Signup (email used)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "phone": "+201012345678",
+                "password": "Test@12345",
+                "username": "Ahmed Ali",
+                "confirmPassword": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.2 Signup (email used)"
+      }
+    },
+    "/auth/signup#postAuthSignup3": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.3 Signup (confirmPassword differs)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "phone": "+201012345678",
+                "password": "Test@12345",
+                "username": "Ahmed Ali",
+                "confirmPassword": "Other@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.3 Signup (confirmPassword differs)"
+      }
+    },
+    "/auth/signup#postAuthSignup4": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.4 Signup (bad values)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "bad",
+                "phone": "123",
+                "password": "weak",
+                "username": "Ahmed",
+                "confirmPassword": "weak"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.4 Signup (bad values)"
+      }
+    },
+    "/auth/signup#postAuthSignup5": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.5 Signup (extra field)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword",
+                  "role"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "integer"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "role": 1,
+                "email": "{{userEmail}}",
+                "phone": "+201012345678",
+                "password": "Test@12345",
+                "username": "Ahmed Ali",
+                "confirmPassword": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.5 Signup (extra field)"
+      }
+    },
+    "/auth/signup#postAuthSignup6": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.38 Signup (frozen email)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup6",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "email",
+                  "phone",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}",
+                "phone": "+201012345678",
+                "password": "Test@12345",
+                "username": "Ahmed Ali",
+                "confirmPassword": "Test@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.38 Signup (frozen email)"
+      }
+    },
+    "/user/freeze#deleteUserFreeze2": {
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.45 Freeze Account (again)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteUserFreeze2",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.45 Freeze Account (again)"
+      }
+    },
+    "/user//restore#patchUserRestore2": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.34 Restore (user is not admin)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUserRestore2",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.34 Restore (user is not admin)"
+      }
+    },
+    "/user//restore#patchUserRestore3": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.40 Restore Account",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUserRestore3",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.40 Restore Account"
+      }
+    },
+    "/user//restore#patchUserRestore4": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.41 Restore Account (again)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUserRestore4",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.41 Restore Account (again)"
+      }
+    },
+    "/user/password#patchUserPassword2": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.10 Update Password (same)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUserPassword2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "oldPassword",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "password": {
+                    "type": "string"
+                  },
+                  "oldPassword": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "password": "{{userPassword}}",
+                "oldPassword": "{{userPassword}}",
+                "confirmPassword": "{{userPassword}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.10 Update Password (same)"
+      }
+    },
+    "/user/password#patchUserPassword3": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.11 Update Password",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUserPassword3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "oldPassword",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "password": {
+                    "type": "string"
+                  },
+                  "oldPassword": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "password": "Changed@12345",
+                "oldPassword": "{{userPassword}}",
+                "confirmPassword": "Changed@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.11 Update Password"
+      }
+    },
+    "/demo/mw/private#getDemoMwPrivate2": {
+      "get": {
+        "tags": [
+          "Demo"
+        ],
+        "summary": "7.6 Middleware Private",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/mw/private' --header 'Authorization: Bearer {{adminToken}}'",
+        "operationId": "getDemoMwPrivate2",
+        "x-fern-sdk-group-name": [
+          "Demo"
+        ],
+        "x-fern-sdk-method-name": "7.6 Middleware Private"
+      }
+    },
+    "/demo/pipe/param#postDemoPipeParam2": {
+      "post": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "6.2 Param Pipe (ValidateIf)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/pipe/param' --header 'Content-Type: application/json' --data '{ \"type\": \"email\" }'",
+        "operationId": "postDemoPipeParam2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "type": "email"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "6.2 Param Pipe (ValidateIf)"
+      }
+    },
+    "/demo/pipe/param#postDemoPipeParam3": {
+      "post": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "6.3 Param Pipe (extra field)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/pipe/param' --header 'Content-Type: application/json' --data '{ \"type\": \"email\", \"email\": \"a@b.com\", \"extra\": 1 }'",
+        "operationId": "postDemoPipeParam3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "email",
+                  "extra"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "extra": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "type": "email",
+                "email": "a@b.com",
+                "extra": 1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "6.3 Param Pipe (extra field)"
+      }
+    },
+    "/demo/pipe/method#getDemoPipeMethod2": {
+      "get": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "6.5 Method Pipe (bad flag)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "flag",
+            "schema": {
+              "type": "string"
+            },
+            "example": "maybe"
+          }
+        ],
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/demo/pipe/method?flag=maybe'",
+        "operationId": "getDemoPipeMethod2",
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "6.5 Method Pipe (bad flag)"
+      }
+    },
+    "/demo/pipe/global#patchDemoPipeGlobal2": {
+      "patch": {
+        "tags": [
+          "Pipes"
+        ],
+        "summary": "6.7 Global Pipe (empty body)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location --request PATCH '{{baseUrl}}/demo/pipe/global' --header 'Content-Type: application/json' --data '{}'",
+        "operationId": "patchDemoPipeGlobal2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Pipes"
+        ],
+        "x-fern-sdk-method-name": "6.7 Global Pipe (empty body)"
+      }
+    },
+    "/auth/rotate-token#postAuthRotate-token2": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.17 Rotate Token (old token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthRotate-token2",
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.17 Rotate Token (old token)"
+      }
+    },
+    "/auth/rotate-token#postAuthRotate-token3": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.18 Rotate Token (access token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthRotate-token3",
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.18 Rotate Token (access token)"
+      }
+    },
+    "/auth/rotate-token#postAuthRotate-token4": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.19 Rotate Token (no header)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthRotate-token4",
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.19 Rotate Token (no header)"
+      }
+    },
+    "/auth/signup-gmail#postAuthSignup-gmail2": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.34 Signup Gmail (fake token)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthSignup-gmail2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "idToken"
+                ],
+                "properties": {
+                  "idToken": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "idToken": "abc"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.34 Signup Gmail (fake token)"
+      }
+    },
+    "/auth/signup-gmail#postAuthSignup-gmail3": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.35 Signup Gmail",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Optional. Needs a real Google ID token in googleIdToken and WEB_CLIENT_IDS in the server env. Skip if you have no token.",
+        "operationId": "postAuthSignup-gmail3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "idToken"
+                ],
+                "properties": {
+                  "idToken": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "idToken": "{{googleIdToken}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.35 Signup Gmail"
+      }
+    },
+    "/user/profile-image#getUserProfile-image2": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.22 Get Profile Image",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUserProfile-image2",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.22 Get Profile Image"
+      }
+    },
+    "/auth/confirm-email#patchAuthConfirm-email2": {
+      "patch": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.8 Confirm Email (bad code)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchAuthConfirm-email2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "otp"
+                ],
+                "properties": {
+                  "otp": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "otp": "12",
+                "email": "{{userEmail}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.8 Confirm Email (bad code)"
+      }
+    },
+    "/auth/confirm-email#patchAuthConfirm-email3": {
+      "patch": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.10 Confirm Email",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Manual step - copy the 6 digit code from the email into the otp variable first.",
+        "operationId": "patchAuthConfirm-email3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "otp"
+                ],
+                "properties": {
+                  "otp": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "otp": "{{otp}}",
+                "email": "{{userEmail}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.10 Confirm Email"
+      }
+    },
+    "/auth/confirm-email#patchAuthConfirm-email4": {
+      "patch": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.11 Confirm Email (again)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchAuthConfirm-email4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "otp"
+                ],
+                "properties": {
+                  "otp": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "otp": "{{otp}}",
+                "email": "{{userEmail}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.11 Confirm Email (again)"
+      }
+    },
+    "/user/profile-image#patchUserProfile-image2": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.16 Profile Image (no file)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "patchUserProfile-image2",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "note"
+                ],
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.16 Profile Image (no file)"
+      }
+    },
+    "/user/profile-image#patchUserProfile-image3": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.17 Profile Image (wrong field)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Select the photo file in the file field.",
+        "operationId": "patchUserProfile-image3",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.17 Profile Image (wrong field)"
+      }
+    },
+    "/user/profile-image#patchUserProfile-image4": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.18 Profile Image (not an image)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Select a text or PDF file in the attachment field.",
+        "operationId": "patchUserProfile-image4",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "attachment"
+                ],
+                "properties": {
+                  "attachment": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.18 Profile Image (not an image)"
+      }
+    },
+    "/user/profile-image#patchUserProfile-image5": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.19 Profile Image (too big)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Select a PNG or JPG over 5 MB in the attachment field.",
+        "operationId": "patchUserProfile-image5",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "attachment"
+                ],
+                "properties": {
+                  "attachment": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.19 Profile Image (too big)"
+      }
+    },
+    "/user/profile-image#patchUserProfile-image6": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.21 Update Profile Image",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Select a real PNG or JPG under 5 MB in the attachment field.",
+        "operationId": "patchUserProfile-image6",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "attachment"
+                ],
+                "properties": {
+                  "attachment": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.21 Update Profile Image"
+      }
+    },
+    "/user/profile-image#patchUserProfile-image7": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.24 Update Profile Image (replace)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Select another picture in the attachment field.",
+        "operationId": "patchUserProfile-image7",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "attachment"
+                ],
+                "properties": {
+                  "attachment": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.24 Update Profile Image (replace)"
+      }
+    },
+    "/user/profile-image#deleteUserProfile-image2": {
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.33 Delete Profile Image (again)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteUserProfile-image2",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.33 Delete Profile Image (again)"
+      }
+    },
+    "/auth/reset-password#patchAuthReset-password2": {
+      "patch": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.30 Reset Password",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Manual step - copy the code from the 2.27 email into the otp variable first.",
+        "operationId": "patchAuthReset-password2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "otp",
+                  "password",
+                  "confirmPassword"
+                ],
+                "properties": {
+                  "otp": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "confirmPassword": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "otp": "{{otp}}",
+                "email": "{{userEmail}}",
+                "password": "Reset@12345",
+                "confirmPassword": "Reset@12345"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.30 Reset Password"
+      }
+    },
+    "/auth/forgot-password#postAuthForgot-password2": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.27 Forgot Password",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Generated from cURL: curl --location '{{baseUrl}}/auth/forgot-password' --header 'Content-Type: application/json' --data '{ \"email\": \"{{userEmail}}\" }'",
+        "operationId": "postAuthForgot-password2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.27 Forgot Password"
+      }
+    },
+    "/auth/forgot-password#postAuthForgot-password3": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "2.27 Forgot Password",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postAuthForgot-password3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{userEmail}}"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Authentication"
+        ],
+        "x-fern-sdk-method-name": "2.27 Forgot Password"
+      }
+    },
+    "/user/profile-cover-image#getUserProfile-cover-image2": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.28 Get Cover Images",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getUserProfile-cover-image2",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.28 Get Cover Images"
+      }
+    },
+    "/user/profile-cover-image#patchUserProfile-cover-image2": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.29 Update Cover Images (one wrong)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "First cover = photo, second cover = not-image file.",
+        "operationId": "patchUserProfile-cover-image2",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "cover",
+                  "cover"
+                ],
+                "properties": {
+                  "cover": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.29 Update Cover Images (one wrong)"
+      }
+    },
+    "/user/profile-cover-image#patchUserProfile-cover-image3": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.30 Update Cover Images (6 files)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Select six pictures in the six cover fields (5 files at most are allowed).",
+        "operationId": "patchUserProfile-cover-image3",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "cover",
+                  "cover",
+                  "cover",
+                  "cover",
+                  "cover",
+                  "cover"
+                ],
+                "properties": {
+                  "cover": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.30 Update Cover Images (6 files)"
+      }
+    },
+    "/user/profile-cover-image#patchUserProfile-cover-image4": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "3.31 Update Cover Images (replace)",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "description": "Select one picture in the cover field.",
+        "operationId": "patchUserProfile-cover-image4",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "cover"
+                ],
+                "properties": {
+                  "cover": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "3.31 Update Cover Images (replace)"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ]
+}

@@ -100,4 +100,4 @@ PLAN.md           Category and Brand plan (not implemented yet)
 
 ## Postman Documentation
 
-
+https://assignment20-e-commerce-api.docs.buildwithfern.com
